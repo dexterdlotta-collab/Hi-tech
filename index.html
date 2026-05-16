@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi-Tech Builders & Construction | Future of Infrastructure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #0066ff;
+            --bg-dark: #0a0b10;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* --- 3D BACKGROUND (FIXED SELECTOR) --- */
+        .container-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none; 
+        }
+
+        spline-viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- UI OVERLAY LAYER --- */
+        .ui-layer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            background: linear-gradient(to bottom, rgba(10,11,16,0.8), transparent);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .btn-nav {
+            padding: 10px 20px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: linear-gradient(75deg, rgba(10,11,16,0.95) 40%, rgba(10,11,16,0.2));
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .btn-main {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.4);
+        }
+
+        /* --- INTERACTIVE STATS --- */
+        .stats {
+            background: linear-gradient(to bottom, rgba(10,11,16,0.95), rgba(10,11,16,0.8));
+            padding: 60px 10%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            background: rgba(10,11,16,0.95);
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 8px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card:hover {
+            border-color: rgba(0, 243, 255, 0.4);
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* --- BLUEPRINTS / PROJECTS SECTION --- */
+        .projects {
+            background: #0d0f17;
+            padding: 100px 10%;
+        }
+
+        .project-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        .blueprint-viewer {
+            border: 1px dashed var(--primary);
+            border-radius: 8px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0,102,255,0.1) 0%, rgba(10,11,16,1) 80%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Hologram Grid Effect */
+        .blueprint-viewer::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: gridMove 10s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-40px); }
+        }
+
+        .holo-building {
+            position: relative;
+            font-size: 6rem;
+            color: rgba(0, 243, 255, 0.6);
+            text-shadow: 0 0 20px var(--primary);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .project-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* --- INTERACTIVE ESTIMATOR TOOL --- */
+        .estimator-section {
+            background: var(--bg-dark);
+            padding: 100px 10%;
+        }
+
+        .estimator-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .form-group range {
+            width: 100%;
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .calc-result {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 243, 255, 0.05);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .calc-result span {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            background: #0d0f17;
+            padding: 100px 10%;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .contact-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0,243,255,0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-dark);
+            padding: 40px 10%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; }
+            .hero { background: rgba(10,11,16,0.92); padding: 0 5%; text-align: center; }
+            .hero-content { margin: 0 auto; }
+            .hero h1 { font-size: 2.5rem; }
+            .project-display, .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-3d">
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.28/build/spline-viewer.js"></script>
+        <spline-viewer url="https://prod.spline.design/PC7Sg5GfQstE9gWh/scene.splinecode"></spline-viewer>
+    </div>
+
+    <div class="ui-layer">
+        
+        <nav>
+            <div class="brand">
+                <i class="fa-solid fa-cubes-nexus"></i> HI-TECH BUILDERS
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Tech Features</a></li>
+                <li><a href="#blueprints">Blueprints</a></li>
+                <li><a href="#estimator">AI Estimator</a></li>
+                <li><a href="#contact">Contact Portal</a></li>
+            </ul>
+            <a href="#contact" class="btn-nav" style="text-decoration:none;">Launch Portal</a>
+        </nav>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="badge">Next-Gen Construction</span>
+                <h1>Building the <br><span>Digital Era</span></h1>
+                <p>We blend AI engineering, parametric architecture, and 3D automated building technology to construct smart infrastructure designed for the next century.</p>
+                <div class="cta-group">
+                    <a href="#blueprints" class="btn-main">Explore Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-item">
+                <span class="stat-number">12M+</span>
+                <span class="stat-label">Sq. Ft Developed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">AI-Integrated Infrastructure</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">04</span>
+                <span class="stat-label">Global Smart Cities Built</span>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-header">
+                <h2>Advanced Capabilities</h2>
+                <p>How we are engineering the skylines of tomorrow.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>Smart IoT Integration</h3>
+                    <p>Every structure embedded with central nervous system sensors monitoring efficiency, layout adaptations, and foundational structural health in real-time.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h3>Eco-Kinetic Materials</h3>
+                    <p>Utilizing carbon-negative bio-concrete and self-healing solar-absorbent materials that power entire residential structures independently.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                    <h3>Digital Twin Blueprints</h3>
+                    <p>Access your building in full-scale Metaverse VR simulators prior to bricklaying, keeping every phase of construction completely transparent.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="blueprints">
+            <div class="section-header">
+                <h2>Project Blueprints</h2>
+                <p>Active and completed high-tech installations globally.</p>
+            </div>
+
+            <div class="project-display">
+                <div class="blueprint-viewer">
+                    <i class="fa-solid fa-building-shield holo-building"></i>
+                </div>
+                <div class="project-info">
+                    <span class="badge" style="border-color: var(--secondary); color: var(--secondary);">Project Code: NEXUS-01</span>
+                    <h3>Aetherion Smart Tower</h3>
+                    <p>Located in the heart of the new tech sector, the Aetherion uses generative AI structural engineering to continuously adjust aerodynamic drag using micro-stabilizing dynamic fins.</p>
+                    <ul style="list-style: none; color: var(--text-muted); margin-bottom: 25px;">
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check text-primary" style="color:var(--primary); margin-right: 10px;"></i> 82 Floors Net-Zero Energy</li>
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check text-primary" style="color:var(--primary); margin-right: 10px;"></i> Self-healing structural alloy frame</li>
+                    </ul>
+                    <a href="#contact" class="btn-main">Request Dossier</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="estimator-section" id="estimator">
+            <div class="section-header">
+                <h2>AI Project Estimator</h2>
+                <p>Slide parameters to calculate smart-facility development configurations instantly.</p>
+            </div>
+
+            <div class="estimator-box">
+                <div class="form-group">
+                    <label for="spaceRange">Desired Footprint: <span id="spaceVal">150,000</span> Sq. Ft.</label>
+                    <input type="range" id="spaceRange" min="10000" max="1000000" step="10000" value="150000" oninput="calculateCost()">
+                </div>
+                <div class="form-group">
+                    <label for="techLevel">Automation Tier</label>
+                    <select id="techLevel" class="contact-input" onchange="calculateCost()" style="margin-bottom: 0;">
+                        <option value="1.2">Tier 1: IoT Enabled & Green Concrete</option>
+                        <option value="1.5" selected>Tier 2: Full Quantum Node Twin & Energy Independent</option>
+                        <option value="2.0">Tier 3: Autonomous Defense Bio-Dome Architecture</option>
+                    </select>
+                </div>
+                <div class="calc-result">
+                    <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px;">Estimated Investment Capital</p>
+                    <span id="costResult">$40.5M</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-grid">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Initialize a <br><span style="color: var(--primary);">Consultation</span></h2>
+                    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 30px;">Ready to push past old-world real estate architectures? Bridge to our engineering grid terminal. Provide project coordinates, and our algorithm team will touch base.</p>
+                    <div style="color: var(--text-muted);">
+                        <p style="margin-bottom: 15px;"><i class="fa-solid fa-satellite" style="color: var(--primary); margin-right: 15px;"></i> Quantum Comm Node: 882-CONSTRUCT</p>
+                        <p><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 15px;"></i> Sector 7, Neo-Skylines Grid Matrix</p>
+                    </div>
+                </div>
+                <div>
+                    <form action="https://api.web3forms.com/submit" method="POST">
+    
+    <input type="hidden" name="access_key" value="170e951e-4f36-48d7-b781-3112e3a1741e">
+    
+    <input type="hidden" name="subject" value="New High-Tech Construction Lead!">
+
+    <label style="color: var(--primary); font-family: 'Orbitron'; font-size: 0.8rem; display:block; margin-bottom: 5px;">Entity Identifier</label>
+    <input type="text" name="Client Name" class="contact-input" placeholder="Your Name / Organization" required>
+    
+    <label style="color: var(--primary); font-family: 'Orbitron'; font-size: 0.8rem; display:block; margin-bottom: 5px;">Comms Channel</label>
+    <input type="email" name="Email" class="contact-input" placeholder="Secure Email Vector" required>
+    
+    <label style="color: var(--primary); font-family: 'Orbitron'; font-size: 0.8rem; display:block; margin-bottom: 5px;">Project Parameters</label>
+    <textarea name="Project Requirements" class="contact-input" rows="5" placeholder="Describe your structural blueprint requirements..." required></textarea>
+    
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+    <button type="submit" class="btn-main" style="width: 100%;">Transmit Secure Stream</button>
+</form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Hi-Tech Builders & Construction Corp. Synchronized across the secure decentralized construction ledger.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function calculateCost() {
+            const spaceValue = document.getElementById('spaceRange').value;
+            const techMultiplier = document.getElementById('techLevel').value;
+            
+            // Format number display
+            document.getElementById('spaceVal').innerText = Number(spaceValue).toLocaleString();
+            
+            // Core logic calculation formula
+            const totalCost = (spaceValue * 225 * techMultiplier) / 1000000; 
+            
+            document.getElementById('costResult').innerText = `$${totalCost.toFixed(1)}M`;
+        }
+    </script>
+</body>
+</html>
